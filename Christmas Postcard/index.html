@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1530">
+<meta name="theme-color" content="#06242a">
 <title>A Christmas postcard for you</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -12,8 +12,20 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:#fff;
-  background:radial-gradient(ellipse at top,#1d3a73 0%,#0b1530 60%,#050a1a 100%) fixed;overflow-x:hidden}
+  background:radial-gradient(ellipse at top,#0f4a4f 0%,#08252d 55%,#03121a 100%) fixed;overflow-x:hidden;
+  transition:background .8s ease}
+body:not(.xmas-bg){
+  background:radial-gradient(ellipse at top,#7a1c1c 0%,#1c5c3b 55%,#0b2418 100%) fixed;
+}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+.aurora{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(40px);opacity:0;
+  transition:opacity 1.2s ease;
+  background:radial-gradient(40% 30% at 25% 20%,rgba(64,255,170,.45),transparent 70%),
+             radial-gradient(35% 28% at 75% 15%,rgba(120,90,255,.4),transparent 70%),
+             radial-gradient(45% 30% at 50% 40%,rgba(40,200,220,.3),transparent 70%);
+  animation:drift 18s ease-in-out infinite alternate}
+body.xmas-bg .aurora{opacity:.75}
+@keyframes drift{from{transform:translate(-4%,0) scale(1)}to{transform:translate(4%,6%) scale(1.15)}}
 h1,h2,.script{font-family:'Mountains of Christmas',cursive,serif}
 body.sealed .sec,body.sealed footer{display:none}
 
@@ -167,6 +179,7 @@ footer .script{font-size:clamp(30px,7vw,48px);color:var(--gold)}
 </style>
 </head>
 <body class="sealed">
+<div class="aurora"></div>
 <canvas id="snow"></canvas>
 <button class="btn alt musicbtn" id="musicBtn">🎵 Music: on</button>
 <div class="musichint" id="musicHint">🎵 Tap anywhere to start the music</div>
@@ -262,7 +275,7 @@ const CONFIG = {
     { src: "photos/20260729141919__2c9aa7edfe38_1474560_IMG-0174-A.jpg", cap: "Underwater pic", emoji: "🤿" },
     { src: "photos/20260729_215857.jpg", cap: "Jamboree pic", emoji: "⛺" }
   ],
-music: {
+  music: {
     xmas:  { src: "music/christmas.mp3",                                  vol: 0.7  },
     bajan: { src: "music/Rupee - I Am A Bajan (Official Audio) (1).mp3",  vol: 0.45 },
     haste: { src: "music/The Blair Atholl Song.mp3",                      vol: 0.7  }
@@ -353,6 +366,7 @@ let locked = null, opened = false, busy = false;
 function renderState(){
   const now = new Date(), was = locked, end = new Date(UNLOCK.getTime() + 864e5);
   locked = now < UNLOCK && !PREVIEW;
+  document.body.classList.toggle("xmas-bg", now >= UNLOCK);
   let html;
   if (now < UNLOCK){
     const n = Math.ceil((UNLOCK - now) / 864e5);
