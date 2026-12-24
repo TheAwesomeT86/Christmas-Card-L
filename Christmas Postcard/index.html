@@ -152,6 +152,107 @@ body.sealed .sec,body.sealed footer{display:none}
 .fact .f span{font-size:38px;margin-bottom:6px}
 .fact .b{transform:rotateY(180deg);background:linear-gradient(135deg,#d7443a,#8c1f2b);font-size:15px;line-height:1.45}
 
+/* star gazing */
+.sky{position:relative;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);
+  background:radial-gradient(ellipse at 50% 110%,#22356d 0%,#0a1230 55%,#04071a 100%);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.sky svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.bgstar{fill:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+.con{cursor:pointer;outline:none}
+.con .cl{stroke:rgba(255,255,255,.3);stroke-width:1.4;stroke-linecap:round;fill:none;stroke-dasharray:.025 .035}
+.con.on .cl{stroke:var(--gold);stroke-width:2;stroke-dasharray:1;animation:draw 1.3s ease forwards;filter:drop-shadow(0 0 4px rgba(255,211,110,.8))}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.con .cs{fill:#fff;transition:fill .5s}
+.con.on .cs{fill:var(--gold);filter:drop-shadow(0 0 7px rgba(255,211,110,.95))}
+.con .sn{fill:rgba(255,255,255,0);font-size:13px;font-weight:700;transition:fill .6s;pointer-events:none}
+.con.on .sn{fill:rgba(255,255,255,.9)}
+.con .cn{fill:rgba(255,255,255,.5);font-family:'Mountains of Christmas',cursive;font-size:30px;text-anchor:middle;pointer-events:none;transition:fill .5s}
+.con.on .cn{fill:var(--gold)}
+.shoot{stroke:#fff;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 4px #fff);animation:shoot 1.1s ease-out forwards;pointer-events:none}
+@keyframes shoot{from{transform:translate(0,0);opacity:1}to{transform:translate(240px,120px);opacity:0}}
+.skycap{max-width:620px;margin:18px auto 0;text-align:center;line-height:1.55;min-height:48px}
+.skyboth{max-width:620px;margin:10px auto 0;text-align:center;font-family:'Mountains of Christmas',cursive;font-size:clamp(22px,4.6vw,30px);color:var(--gold);opacity:0;transition:opacity 1.2s}
+.skyboth.show{opacity:1}
+
+/* WhatsApp wrapped — single cover card on the main page */
+.wrap{display:flex;justify-content:center;padding:10px 6px 24px}
+.wrap .wslide{display:none}
+.wrap .wslide:first-child{display:flex;flex:0 0 min(86vw,330px);transition:transform .25s ease}
+.wrap .wslide:first-child:hover{transform:scale(1.03)}
+.wslide{width:330px;min-height:440px;border-radius:22px;position:relative;overflow:hidden;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.wslide small{letter-spacing:.14em;font-weight:800;opacity:.92;text-transform:uppercase;font-size:12px}
+.wslide .big{font-family:'Mountains of Christmas',cursive;font-size:clamp(54px,16vw,84px);line-height:1;margin:12px 0;text-shadow:0 4px 18px rgba(0,0,0,.25);overflow-wrap:anywhere}
+.wslide p{margin:0;font-weight:800;line-height:1.35}
+.wslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.wchip{background:rgba(0,0,0,.15);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.wfoot{margin-top:14px;font-size:13px;opacity:.88}
+.wbars{width:100%;display:grid;gap:14px;margin:14px 0 12px;text-align:left}
+.wbar .top{display:flex;justify-content:space-between;font-weight:800}
+.wbar .trk{height:13px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:6px}
+.wbar .fill{height:100%;width:0;border-radius:99px;background:#fff;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.wbar .fill.first{background:#d9f04a}
+.wslide.go .fill{width:var(--w)}
+.wrows{width:100%;display:grid;gap:10px;margin:14px 0 4px;text-align:left}
+.wrow{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.16);border-radius:16px;padding:11px 13px}
+.wrow .ic{font-size:30px;line-height:1}
+.wrow small{font-size:10.5px;color:#d9f04a}
+.wrow b{display:block;font-size:17px;line-height:1.15;margin:2px 0}
+.wrow span.t{display:block;font-size:12.5px;opacity:.9;line-height:1.3;font-weight:700}
+.wlight{color:#2a1a1f}
+.wlight .wrow{background:rgba(0,0,0,.06)}
+.wlight small{color:#d6336c}
+.wlight .wrow small{color:#d6336c}
+
+/* WhatsApp Wrapped Focus Mode — Single Card + Back/Forward Buttons */
+.wrap-overlay{
+  position:fixed;inset:0;z-index:80;
+  background:rgba(3,12,20,.95);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:20px;
+  opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s ease,visibility .35s ease
+}
+.wrap-overlay.open{display:flex;opacity:1;pointer-events:auto;visibility:visible}
+.wrap-close{
+  position:absolute;top:18px;right:18px;z-index:85;
+  background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;
+  width:44px;height:44px;font-size:20px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .2s
+}
+.wrap-close:hover{background:rgba(255,255,255,.28);transform:scale(1.08)}
+.wrap-stage{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  width:100%;max-width:480px
+}
+.wrap-focus{
+  position:relative;width:min(86vw,350px);min-height:480px;
+  display:flex;align-items:center;justify-content:center
+}
+.wrap-focus .wslide{
+  display:none;width:100%;min-height:480px;flex:none;
+  opacity:0;pointer-events:none;
+  transform:scale(.9);
+  transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 24px 60px rgba(0,0,0,.75)
+}
+.wrap-focus .wslide.active{
+  display:flex;opacity:1;pointer-events:auto;transform:scale(1)
+}
+.wrap-nav{
+  background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:50%;
+  width:44px;height:44px;flex:0 0 44px;font-size:24px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .2s,opacity .2s
+}
+.wrap-nav:hover:not(:disabled){background:rgba(255,255,255,.3);transform:scale(1.08)}
+.wrap-nav:disabled{opacity:.25;cursor:default}
+.wrap-dots{display:flex;gap:8px;margin-top:20px}
+.wrap-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .3s,background .3s;cursor:pointer}
+.wrap-dot.active{width:24px;border-radius:99px;background:var(--gold)}
+
 .chat{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:10px;min-height:120px}
 .bub{max-width:80%;padding:10px 15px;border-radius:20px;line-height:1.4;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 .bub.me{align-self:flex-end;background:#2d8cff;border-bottom-right-radius:5px}
@@ -174,6 +275,8 @@ footer .script{font-size:clamp(30px,7vw,48px);color:var(--gold)}
   .letter::before{display:none}
   .addr{min-height:84px}
   .msg{font-size:14px}
+  .wrap-stage{gap:8px}
+  .wrap-nav{width:38px;height:38px;flex:0 0 38px;font-size:20px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
@@ -241,6 +344,24 @@ footer .script{font-size:clamp(30px,7vw,48px);color:var(--gold)}
 </section>
 
 <section class="sec">
+  <h2>Star gazing 🔭</h2>
+  <p class="sub">Orion and Cygnus: tap the sky</p>
+  <div class="sky"><svg id="skysvg" viewBox="0 0 800 420" role="img" aria-label="A night sky with the constellations Orion and Cygnus"></svg></div>
+  <div class="row" style="margin-top:18px">
+    <button class="btn" data-con="orion">🏹 Find Orion</button>
+    <button class="btn" data-con="cygnus">🦢 Find Cygnus</button>
+  </div>
+  <p class="skycap" id="skycap"></p>
+  <p class="skyboth" id="skyboth"></p>
+</section>
+
+<section class="sec" data-track="wrapped">
+  <h2>Our WhatsApp Wrapped</h2>
+  <p class="sub">tap to open &amp; zoom in</p>
+  <div class="wrap" id="wrapped"></div>
+</section>
+
+<section class="sec">
   <h2>If we were hanging out…</h2>
   <p class="sub">an imagined conversation</p>
   <div class="chat" id="chat"></div>
@@ -258,6 +379,16 @@ footer .script{font-size:clamp(30px,7vw,48px);color:var(--gold)}
   <p id="footSub"></p>
 </footer>
 
+<div class="wrap-overlay" id="wrapOverlay" aria-hidden="true">
+  <button class="wrap-close" id="wrapClose" aria-label="Close Wrapped">✕</button>
+  <div class="wrap-stage">
+    <button class="wrap-nav" id="wrapPrev" aria-label="Previous slide">‹</button>
+    <div class="wrap-focus" id="wrapFocus"></div>
+    <button class="wrap-nav" id="wrapNext" aria-label="Next slide">›</button>
+  </div>
+  <div class="wrap-dots" id="wrapDots"></div>
+</div>
+
 <dialog id="dlg"><div class="big" id="dEmoji"></div><h3 id="dTitle"></h3><p id="dText"></p><button class="btn" id="dClose">Yay</button></dialog>
 
 <script>
@@ -274,9 +405,10 @@ const CONFIG = {
     { src: "photos/20260729_215857.jpg", cap: "Jamboree pic", emoji: "⛺" }
   ],
   music: {
-    xmas:  { src: "music/christmas.mp3",                                  vol: 0.7  },
-    bajan: { src: "music/Rupee - I Am A Bajan (Official Audio) (1).mp3",  vol: 0.45 },
-    haste: { src: "music/The Blair Atholl Song.mp3",                      vol: 0.7  }
+    xmas:    { src: "music/christmas.mp3",                                  vol: 0.7  },
+    bajan:   { src: "music/Rupee - I Am A Bajan (Official Audio) (1).mp3",  vol: 0.45 },
+    haste:   { src: "music/The Blair Atholl Song.mp3",                      vol: 0.7  },
+    wrapped: { src: "music/wrapped.mp3",                                    vol: 0.6  }
   },
   facts: [
     { icon: "🎶", q: "A song I learned in Scotland", a: "'Haste Ye Back'. It's this section's soundtrack, if your sound is on." },
@@ -302,6 +434,32 @@ const CONFIG = {
     { emoji: "🏅", title: "Badge trade", text: "I'm trading you a Barbados badge for a Scottish one." },
     { emoji: "📞", title: "Random yapping call", text: "Both of us on camera yapping about random stuff. You pick the time." },
     { emoji: "💌", title: "A real postcard (eventually)", text: "A paper one is on its way when I figure out how to send it to you." }
+  ],
+  stars: {
+    hint: "Tap a constellation, or hit a button, to light it up. Tap empty sky for a shooting star.",
+    orion: "Orion 🏹 That's what you call me. Look for the three stars in a row: the Belt. In winter it climbs into the evening sky, and you can see it from Scotland and from Barbados. Same stars, different sides of the world.",
+    cygnus: "Cygnus 🦢 That's what I call you. The Swan flies along the Milky Way, and from most of Scotland its brightest star, Deneb, never sets. Wherever you are, it's still above you.",
+    both: "Two constellations, two sides of the Atlantic, one sky. ✨"
+  },
+  wrapped: [
+    { kicker: "Our WhatsApp Wrapped", big: "2026", sub: "A year of yapping, in numbers" },
+    { kicker: "Our chat this year", big: "3,444", sub: "messages", chips: ["70 a day", "49 days talked", "16,856 words"],
+      foot: "📖 Printed, that's a book of 56 pages.", bg: "linear-gradient(160deg,#c6e64a,#8dbb2e)", ink: "#0d1a05" },
+    { kicker: "The emoji that ruled our chat", big: "😭", sub: "was sent 76 times", chips: ["😔 19", "✨ 14", "🤣 12"],
+      bg: "linear-gradient(170deg,#ff9a3d,#ff3d7f 60%,#a1157f)" },
+    { kicker: "Who's funnier?", bars: [{ label: "Me", value: 74, icon: "😂" }, { label: "You", value: 25, icon: "😂" }],
+      sub: "I made you laugh 74 times.", bg: "linear-gradient(160deg,#4f46e5,#c026d3)" },
+    { kicker: "Words we couldn't stop saying", light: true, bg: "linear-gradient(160deg,#fff1f5,#e9e6dd)",
+      rows: [{ label: "Me", title: "“rly” ×39", sub: "yea ×33 · smting ×24" }, { label: "You", title: "“yupp” ×80", sub: "rlly ×42 · okii ×28" }] },
+    { kicker: "Every chat has its roles", bg: "linear-gradient(160deg,#4338ca,#a21caf)",
+      rows: [{ icon: "⚡", label: "Me", title: "The Speed Replier", sub: "Answers in 1 min. Is that phone glued on?" },
+             { icon: "🚀", label: "You", title: "The Icebreaker", sub: "Starts 78% of all conversations." }] },
+    { kicker: "Records of the year", light: true, bg: "linear-gradient(160deg,#fbf7e8,#e8e4d0)",
+      rows: [{ icon: "🔥", label: "Longest streak", title: "6 days in a row", sub: "Oct 17 – Oct 22" },
+             { icon: "💀", label: "Longest silence", title: "5 days", sub: "What happened after November 14? 👀" },
+             { icon: "🏃", label: "Longest conversation", title: "2 h 37 min", sub: "508 messages on November 30, never a break over 20 min" },
+             { icon: "📈", label: "Busiest day", title: "December 4", sub: "728 messages" }] },
+    { kicker: "See you next year", big: "🌌", sub: "Orion & Cygnus", bg: "linear-gradient(160deg,#0f2027,#2c5364)" }
   ],
   footer: "Merry Christmas, Lucy! 🎄",
   footerSub: "Made with love (and a lot of code) from Tykairi"
@@ -433,15 +591,16 @@ $("openBtn").addEventListener("click", async () => {
 scene.addEventListener("click", handleOpen);
 let lx, ly, lz, lt = 0;
 addEventListener("devicemotion", e => {
+  if ($("wrapOverlay").classList.contains("open")) return;
   const a = e.accelerationIncludingGravity; if (!a) return;
   const d = Math.abs(a.x-lx) + Math.abs(a.y-ly) + Math.abs(a.z-lz);
   lx = a.x; ly = a.y; lz = a.z;
-  if (d > 35 && Date.now() - lt > 1200){ lt = Date.now(); if (!busy) onShake(); }
+  if (d > 55 && Date.now() - lt > 1400){ lt = Date.now(); if (!busy) onShake(); }
 });
 
 /* music */
 const A = {}, failed = {};
-let want = "xmas", cur = null, musicOn = true, gestured = false, firstAt = 0;
+let want = "xmas", cur = null, musicOn = true, gestured = false, firstAt = 0, wrapOverride = false;
 let ac, synthOn = false, synthTimer, ni = 0;
 
 function fadeTo(a, target, ms, then){
@@ -495,7 +654,8 @@ function startKey(k){
 }
 function apply(){
   if (!musicOn){ stopCur(); return; }
-  const k = pick(want);
+  const targetTrack = wrapOverride ? "wrapped" : want;
+  const k = pick(targetTrack);
   if (k === cur) return;
   if (k === "synth" && !gestured) return;
   stopCur(); startKey(k);
@@ -586,6 +746,162 @@ CONFIG.facts.forEach(f => {
   b.addEventListener("click", () => b.classList.toggle("flip"));
   $("facts").appendChild(b);
 });
+
+/* star gazing: Orion + Cygnus */
+(function(){
+  const NS = "http://www.w3.org/2000/svg", svg = $("skysvg");
+  const el = (n, a, parent) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
+  for (let i = 0; i < 110; i++)
+    el("circle", { class: "bgstar", cx: Math.random()*800, cy: Math.random()*420, r: (Math.random()*1.3 + .4).toFixed(2),
+                   style: "animation-delay:" + (Math.random()*3).toFixed(2) + "s;animation-duration:" + (2 + Math.random()*3).toFixed(2) + "s" }, svg);
+  const CON = {
+    orion: { name: "Orion", box: [95, 30, 270, 330], label: [225, 395],
+      stars: { meissa:[225,60,3], betelgeuse:[150,90,6,"#ff9d6e"], bellatrix:[300,95,4.5], alnitak:[185,195,4.5], alnilam:[225,188,5],
+               mintaka:[265,180,4.5], saiph:[160,320,4.5], rigel:[315,305,6,"#bcd7ff"] },
+      lines: [["meissa","betelgeuse"],["meissa","bellatrix"],["betelgeuse","alnitak"],["bellatrix","mintaka"],["alnitak","alnilam"],
+              ["alnilam","mintaka"],["alnitak","saiph"],["mintaka","rigel"]],
+      names: [["betelgeuse","Betelgeuse",-12,-10,"end"],["rigel","Rigel",12,16,"start"],["alnilam","The Belt",0,26,"middle"]] },
+    cygnus: { name: "Cygnus", box: [480, 15, 260, 375], label: [610, 402],
+      stars: { deneb:[500,207,6], sadr:[562,212,5], eta:[630,207,3.5], albireo:[718,205,4.5,"#ffc98a"],
+               delta:[567,124,4], iota:[531,75,3], kappa:[526,58,3], wingtip:[523,28,3],
+               gienah:[576,297,5], zeta:[561,368,3.5] },
+      lines: [["deneb","sadr"],["sadr","eta"],["eta","albireo"],["sadr","delta"],["delta","iota"],["iota","kappa"],["kappa","wingtip"],
+              ["sadr","gienah"],["gienah","zeta"]],
+      names: [["deneb","Deneb",-12,5,"end"],["albireo","Albireo",0,-14,"middle"],["sadr","Sadr",12,22,"start"],["delta","Fawaris",12,5,"start"],["gienah","Gienah",12,5,"start"]] }
+  };
+  Object.keys(CON).forEach(k => {
+    const c = CON[k], g = el("g", { class: "con", id: "con-" + k, tabindex: 0, role: "button", "aria-label": "Light up " + c.name }, svg);
+    el("rect", { x: c.box[0], y: c.box[1], width: c.box[2], height: c.box[3], fill: "transparent" }, g);
+    c.lines.forEach(([a, b]) => el("line", { class: "cl", pathLength: 1, x1: c.stars[a][0], y1: c.stars[a][1], x2: c.stars[b][0], y2: c.stars[b][1] }, g));
+    Object.values(c.stars).forEach(s => { const d = el("circle", { class: "cs", cx: s[0], cy: s[1], r: s[2] }, g); if (s[3]) d.style.setProperty("fill", s[3]); });
+    c.names.forEach(([id, t, dx, dy, anchor]) => { const x = el("text", { class: "sn", x: c.stars[id][0] + dx, y: c.stars[id][1] + dy, "text-anchor": anchor }, g); x.textContent = t; });
+    const n = el("text", { class: "cn", x: c.label[0], y: c.label[1] }, g); n.textContent = c.name;
+    const go = () => pick(k);
+    g.addEventListener("click", go);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+  });
+  const found = new Set();
+  $("skycap").textContent = CONFIG.stars.hint;
+  function pick(k){
+    svg.querySelector("#con-" + k).classList.add("on");
+    $("skycap").textContent = CONFIG.stars[k]; found.add(k); burst();
+    if (found.size === 2){ $("skyboth").textContent = CONFIG.stars.both; setTimeout(() => $("skyboth").classList.add("show"), 600); }
+  }
+  document.querySelectorAll("[data-con]").forEach(b => b.addEventListener("click", () => pick(b.dataset.con)));
+  svg.addEventListener("click", e => {
+    if (e.target.closest(".con")) return;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const l = el("line", { class: "shoot", x1: p.x, y1: p.y, x2: p.x - 60, y2: p.y - 30 }, svg);
+    setTimeout(() => l.remove(), 1300); toast("Make a wish ✨");
+  });
+})();
+
+/* WhatsApp wrapped */
+(function(){
+  const GRAD = ["linear-gradient(160deg,#075e54,#25d366)","linear-gradient(160deg,#6a11cb,#2575fc)","linear-gradient(160deg,#f7971e,#d7443a)",
+                "linear-gradient(160deg,#0f2027,#2c5364)","linear-gradient(160deg,#128c7e,#34b7f1)","linear-gradient(160deg,#1d2671,#c33764)"];
+  const mk2 = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("go"); }), { threshold: .5 });
+
+  function buildSlide(w, i){
+    const d = mk2("div", "wslide" + (w.light ? " wlight" : ""));
+    d.style.background = w.bg || GRAD[i % GRAD.length];
+    if (w.ink) d.style.color = w.ink;
+    if (w.kicker) d.appendChild(mk2("small", "", w.kicker));
+    if (w.big) d.appendChild(mk2("div", "big", w.big));
+    if (w.bars){
+      const box = mk2("div", "wbars"), max = Math.max.apply(null, w.bars.map(b => b.value));
+      w.bars.forEach((b, k) => {
+        const r = mk2("div", "wbar"), top = mk2("div", "top"), trk = mk2("div", "trk"), f = mk2("div", "fill" + (k === 0 ? " first" : ""));
+        top.append(mk2("span", "", b.label), mk2("span", "", (b.icon ? b.icon + " " : "") + b.value));
+        f.style.setProperty("--w", (b.value / max * 100) + "%"); trk.appendChild(f); r.append(top, trk); box.appendChild(r);
+      });
+      d.appendChild(box);
+    }
+    if (w.rows){
+      const box = mk2("div", "wrows");
+      w.rows.forEach(r => {
+        const row = mk2("div", "wrow"), body = mk2("div", "");
+        if (r.icon) row.appendChild(mk2("div", "ic", r.icon));
+        if (r.label) body.appendChild(mk2("small", "", r.label));
+        body.appendChild(mk2("b", "", r.title)); if (r.sub) body.appendChild(mk2("span", "t", r.sub));
+        row.appendChild(body); box.appendChild(row);
+      });
+      d.appendChild(box);
+    }
+    if (w.sub) d.appendChild(mk2("p", "", w.sub));
+    if (w.chips){ const c = mk2("div", "wchips"); w.chips.forEach(t => c.appendChild(mk2("span", "wchip", t))); d.appendChild(c); }
+    if (w.foot) d.appendChild(mk2("p", "wfoot", w.foot));
+    if (w.img){ const im = new Image(); im.alt = w.kicker || "WhatsApp Wrapped"; im.loading = "lazy"; im.src = w.img; im.onerror = () => im.remove(); d.appendChild(im); }
+    return d;
+  }
+
+  const overlay = $("wrapOverlay"), focusTrack = $("wrapFocus"), dotsWrap = $("wrapDots");
+  const closeBtn = $("wrapClose"), prevBtn = $("wrapPrev"), nextBtn = $("wrapNext");
+  const focusSlides = [], dots = [];
+  let curIndex = 0;
+
+  CONFIG.wrapped.forEach((w, i) => {
+    const d = buildSlide(w, i);
+    d.addEventListener("click", () => { openFocus(i); });
+    $("wrapped").appendChild(d);
+    if (i === 0) io2.observe(d);
+
+    const fd = buildSlide(w, i);
+    focusTrack.appendChild(fd);
+    focusSlides.push(fd);
+
+    const dot = mk2("div", "wrap-dot" + (i === 0 ? " active" : ""));
+    dot.addEventListener("click", () => showSlide(i));
+    dotsWrap.appendChild(dot);
+    dots.push(dot);
+  });
+
+  function showSlide(index){
+    curIndex = Math.max(0, Math.min(focusSlides.length - 1, index));
+    focusSlides.forEach((s, i) => {
+      const active = i === curIndex;
+      s.classList.toggle("active", active);
+      if (active){
+        s.classList.remove("go");
+        void s.offsetWidth;
+        s.classList.add("go");
+      }
+    });
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === curIndex));
+    prevBtn.disabled = curIndex === 0;
+    nextBtn.disabled = curIndex === focusSlides.length - 1;
+  }
+
+  function openFocus(index){
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    wrapOverride = true;
+    apply();
+    showSlide(index);
+  }
+
+  function closeFocus(){
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    wrapOverride = false;
+    apply();
+  }
+
+  prevBtn.addEventListener("click", () => showSlide(curIndex - 1));
+  nextBtn.addEventListener("click", () => showSlide(curIndex + 1));
+  closeBtn.addEventListener("click", closeFocus);
+  overlay.addEventListener("click", e => { if (e.target === overlay) closeFocus(); });
+  addEventListener("keydown", e => {
+    if (!overlay.classList.contains("open")) return;
+    if (e.key === "Escape") closeFocus();
+    if (e.key === "ArrowLeft") showSlide(curIndex - 1);
+    if (e.key === "ArrowRight") showSlide(curIndex + 1);
+  });
+})();
 
 /* chat */
 let ci = 0;
